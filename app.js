@@ -10,9 +10,9 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
 };
 
 /* ============ CONFIG ============ */
-var ADMIN_PASS = "UNITY ADMIN";              // رمز مدیر (فقط برای حالت لوکال / پشتیبان)
-var AUTH_URL = "https://unity-worker.mohammadhoseinnajafi1390.workers.dev";  // ✅ آدرس Worker
-var TEAM_CODE_LOCAL = "UNITY2024";            // فقط اگر Worker خاموش بود استفاده می‌شه
+var ADMIN_PASS = "UNITY ADMIN";              
+var AUTH_URL = "https://unity-worker.mohammadhoseinnajafi1390.workers.dev";  
+var TEAM_CODE_LOCAL = "UNITY2024";            
 
 /* ============ HELPERS ============ */
 var $ = function (id) { return document.getElementById(id); };
@@ -64,9 +64,9 @@ var events = load('ep_events', []);
 var tactics = load('ep_tactics', []);
 var eduMin = load('ep_edu_min', {});
 
-var me = load('ep_me', null);   // {name, code, admin}
+var me = load('ep_me', null);   
 
-/* ============ SYNC (با Worker) ============ */
+/* ============ SYNC ============ */
 var syncT = null;
 function schedSync() {
     if (!isAdmin || !adminPassMem || !AUTH_URL) return;
@@ -95,17 +95,18 @@ function toast(msg, bad) {
     setTimeout(function () { t.remove(); }, 2200);
 }
 
-/* ============ GATE (ورود اعضا) ============ */
+/* ============ GATE ============ */
 function gateToggleAdmin() {
-    $('gateAdminBox').classList.toggle('hidden');
+    var box = $('gateAdminBox');
+    if (box) box.classList.toggle('hidden');
 }
 function gateLogin() {
     var code = $('gateCode').value.trim();
     var team = $('gateTeam').value.trim();
     var msg = $('gateMsg');
-    msg.textContent = '';
+    if (msg) msg.textContent = '';
 
-    if (!code) { msg.textContent = 'کد بازی را وارد کنید'; return; }
+    if (!code) { if (msg) msg.textContent = 'کد بازی را وارد کنید'; return; }
 
     if (AUTH_URL) {
         fetch(AUTH_URL + '/login', {
@@ -113,18 +114,17 @@ function gateLogin() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ code: code, team: team })
         }).then(function (r) { return r.json(); }).then(function (d) {
-            if (!d.ok) { msg.textContent = 'کد بازی یا کد ورود تیم اشتباه است'; return; }
+            if (!d.ok) { if (msg) msg.textContent = 'کد بازی یا کد ورود تیم اشتباه است'; return; }
             me = { name: d.name, code: code, admin: !!d.admin };
             save('ep_me', me);
             openSite();
-        }).catch(function () { msg.textContent = 'اتصال به سرور برقرار نشد'; });
+        }).catch(function () { if (msg) msg.textContent = 'اتصال به سرور برقرار نشد'; });
         return;
     }
 
-    // حالت لوکال (فقط اگر AUTH_URL خالی باشد)
-    if (team !== TEAM_CODE_LOCAL) { msg.textContent = 'کد ورود تیم اشتباه است'; return; }
+    if (team !== TEAM_CODE_LOCAL) { if (msg) msg.textContent = 'کد ورود تیم اشتباه است'; return; }
     var p = players.find(function (x) { return String(x.code).toLowerCase() === code.toLowerCase(); });
-    if (!p) { msg.textContent = 'کد بازی پیدا نشد.'; return; }
+    if (!p) { if (msg) msg.textContent = 'کد بازی پیدا نشد.'; return; }
     me = { name: p.gameName, code: p.code, admin: false };
     save('ep_me', me);
     openSite();
@@ -132,7 +132,6 @@ function gateLogin() {
 function gateAdminLogin() {
     var pass = $('gateAdminPass').value;
     if (AUTH_URL) {
-        // با Worker چک می‌کنیم
         fetch(AUTH_URL + '/admin/check', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -342,4 +341,519 @@ function renderTeams() {
     box.innerHTML = teams.map(function (t, i) {
         return "\n    <div class=\"card p-4\" style=\"--c:" + TEAM_COLORS[i] + "\">\n      <div class=\"flex items-center justify-between mb-3 pb-2 border-b\" style=\"border-color:rgb(" + TEAM_COLORS[i] + "/.35)\">\n        <h3 class=\"font-black text-lg\" style=\"color:rgb(" + TEAM_COLORS[i] + ")\">" + esc(t.name) + "</h3>\n        <span class=\"text-xs text-gray-400\">" + t.m.filter(Boolean).length + " از ۵</span>\n      </div>\n      <ul class=\"space-y-1.5\">" + t.m.map(function (id, s) {
             var p = byId(id);
-            return "\n        <li " + (p ? "onclick=\"openProfile('" + p.id + "')\"" : '') + " class=\"flex items-center gap-2 text-sm bg-black/30 rounded-lg px-3 py-1.5 " + (p ? 'cursor-pointer hover:bg-black/50' : '') + "\">\n          <span class=\"w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center\" style=\"background:rgb(" + TEAM_COLORS[i] + ");color:#04121a\">" + (s + 1) + "</span>\n          " + (p ? "<span class=\"font-bold text-white\">" + esc(nm(p)) + "</span><span class=\"text-xs text-gray-400 mr-auto\">" + esc(p.
+            return "\n        <li " + (p ? "onclick=\"openProfile('" + p.id + "')\"" : '') + " class=\"flex items-center gap-2 text-sm bg-black/30 rounded-lg px-3 py-1.5 " + (p ? 'cursor-pointer hover:bg-black/50' : '') + "\">\n          <span class=\"w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center\" style=\"background:rgb(" + TEAM_COLORS[i] + ");color:#04121a\">" + (s + 1) + "</span>\n          " + (p ? "<span class=\"font-bold text-white\">" + esc(nm(p)) + "</span><span class=\"text-xs text-gray-400 mr-auto\">" + esc(p.realName) + "</span>" : '<span class="text-gray-500">جای خالی</span>') + "\n        </li>";
+        }).join('') + "</ul>\n    </div>";
+    }).join('');
+}
+
+/* ============ ANALYSIS ============ */
+function setMetric(m) {
+    metric = m;
+    var a = $('m-scores'), b = $('m-chats');
+    if (a) a.classList.toggle('on', m === 'scores');
+    if (b) b.classList.toggle('on', m === 'chats');
+    renderAnalysis();
+}
+function renderAnalysis() {
+    var ws = $('weekSelect'), body = $('analysisBody');
+    if (!ws || !body) return;
+    ws.innerHTML = weeks.map(function (w, i) { return "<option value=\"" + i + "\"" + (i === selW ? ' selected' : '') + ">" + esc(w.label) + "</option>"; }).join('');
+    if (selW >= weeks.length) selW = weeks.length - 1;
+    var w = weeks[selW];
+    if (!w) { body.innerHTML = ''; return; }
+    var data = w[metric] || {};
+    var dataKeys = Object.keys(data);
+    var dataVals = dataKeys.map(function (k) { return Number(data[k]) || 0; });
+    var max = Math.max.apply(null, [1].concat(dataVals));
+    var entries = dataKeys.map(function (id) { return { id: id, p: byId(id), v: Number(data[id]) || 0 }; })
+        .filter(function (e) { return e.p; })
+        .sort(function (a, b) { return b.v - a.v; });
+    if (!entries.length) { body.innerHTML = '<div class="text-gray-400 text-center py-4">داده‌ای برای این هفته ثبت نشده.</div>'; return; }
+    body.innerHTML = entries.map(function (e) {
+        var pct = Math.round(e.v / max * 100);
+        return "\n        <div class=\"card p-3 mb-2\" style=\"--c:194 65 12\">\n          <div class=\"flex items-center gap-3 mb-2\">\n            <span class=\"font-bold text-white\">" + esc(nm(e.p)) + "</span>\n            <span class=\"text-xs text-gray-400\">" + esc(e.p.realName) + "</span>\n            <span class=\"mr-auto text-sm font-bold text-orange-400\">" + e.v + "</span>\n          </div>\n          <div class=\"pbar\"><div class=\"pfill\" style=\"width:" + pct + "%\"></div></div>\n        </div>";
+    }).join('');
+}
+
+/* ============ STATS ============ */
+function renderStats() {
+    var body = $('statsBody');
+    if (!body) return;
+    var total = players.length;
+    var active = players.filter(function (p) { return parseInt(p.activity) >= 80; }).length;
+    var roles = {};
+    players.forEach(function (p) { roles[p.role] = (roles[p.role] || 0) + 1; });
+    body.innerHTML = "\n    <div class=\"grid grid-cols-1 md:grid-cols-3 gap-4 mb-4\">\n      <div class=\"card p-4 text-center\" style=\"--c:251 113 133\"><div class=\"text-3xl font-black text-rose-300\">" + total + "</div><div class=\"text-xs text-gray-400\">کل بازیکنان</div></div>\n      <div class=\"card p-4 text-center\" style=\"--c:251 113 133\"><div class=\"text-3xl font-black text-rose-300\">" + active + "</div><div class=\"text-xs text-gray-400\">فعال (۸۰٪+)</div></div>\n      <div class=\"card p-4 text-center\" style=\"--c:251 113 133\"><div class=\"text-3xl font-black text-rose-300\">" + teams.filter(function (t) { return t.m.filter(Boolean).length > 0; }).length + "</div><div class=\"text-xs text-gray-400\">تیم‌های فعال</div></div>\n    </div>\n    <div class=\"grid grid-cols-1 md:grid-cols-2 gap-3\">\n      " + Object.keys(roles).map(function (r) {
+        return "<div class=\"card p-3 flex items-center justify-between\" style=\"--c:251 113 133\"><span class=\"text-white\">" + esc(r) + "</span><span class=\"text-rose-300 font-bold\">" + roles[r] + "</span></div>";
+    }).join('') + "\n    </div>";
+}
+
+/* ============ ARCHIVE ============ */
+function renderArchive() {
+    var box = $('archiveBody');
+    if (!box) return;
+    var q = ($('archiveSearch') ? $('archiveSearch').value : '').toLowerCase().trim();
+    var list = archive.filter(function (a) {
+        if (!q) return true;
+        return [a.realName, a.gameName, a.bale, a.reason].some(function (v) { return String(v || '').toLowerCase().includes(q); });
+    });
+    if (!list.length) { box.innerHTML = '<div class="text-gray-400 text-center py-4 col-span-full">آرشیو خالی است.</div>'; return; }
+    box.innerHTML = list.map(function (a) {
+        return "\n        <div class=\"card p-4\" style=\"--c:148 163 184\">\n          <div class=\"font-bold text-white\">" + esc(a.gameName || '—') + "</div>\n          <div class=\"text-sm text-gray-300\">" + esc(a.realName || '') + "</div>\n          <div class=\"text-xs text-gray-400 mt-1\">آیدی بله: " + esc(a.bale || '-') + "</div>\n          <div class=\"text-xs text-rose-300 mt-1\">دلیل: " + esc(a.reason || '-') + "</div>\n          <div class=\"text-xs text-gray-500 mt-1\">تاریخ: " + esc(a.date || '-') + "</div>\n        </div>";
+    }).join('');
+}
+
+/* ============ EDU / TACTICS ============ */
+function renderEdu() {
+    var box = $('eduBody');
+    if (!box) return;
+    if (!tactics.length) { box.innerHTML = '<div class="text-gray-400 text-center py-4">هنوز آموزشی اضافه نشده است.</div>'; return; }
+    box.innerHTML = tactics.map(function (t) {
+        return "\n        <div class=\"card p-4 mb-3\" style=\"--c:217 119 6\">\n          <div class=\"font-bold text-orange-400 mb-2\">" + esc(t.title) + "</div>\n          <div class=\"text-sm text-gray-300 leading-7 whitespace-pre-wrap\">" + esc(t.body) + "</div>\n        </div>";
+    }).join('');
+}
+
+/* ============ NEWS / ANNOUNCEMENTS ============ */
+function renderNews() {
+    var box = $('newsBody');
+    if (!box) return;
+    var all = []
+        .concat(anns.map(function (a) { return Object.assign({ kind: 'ann' }, a); }))
+        .concat(events.map(function (e) { return Object.assign({ kind: 'event' }, e); }))
+        .sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+    if (!all.length) { box.innerHTML = '<div class="text-gray-400 text-center py-4">هنوز اعلانی ثبت نشده.</div>'; }
+    else {
+        box.innerHTML = all.map(function (x) {
+            var tag = x.kind === 'event' ? '<span class="text-[10px] bg-orange-500/20 text-orange-300 px-2 py-0.5 rounded-full">رویداد</span>' : '<span class="text-[10px] bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full">اعلان</span>';
+            return "\n            <div class=\"card p-4 mb-3\" style=\"--c:251 113 133\">\n              <div class=\"flex items-center gap-2 mb-1\">" + tag + "<span class=\"text-xs text-gray-500\">" + esc(x.date || '') + "</span></div>\n              <div class=\"font-bold text-white mb-1\">" + esc(x.title) + "</div>\n              <div class=\"text-sm text-gray-300 leading-7 whitespace-pre-wrap\">" + esc(x.body) + "</div>\n            </div>";
+        }).join('');
+    }
+    var badge = $('newsBadge');
+    if (badge) badge.textContent = anns.length ? ' (' + anns.length + ')' : '';
+}
+
+/* ============ ME PAGE ============ */
+function renderMe() {
+    var body = $('meBody');
+    var nav = $('navMe');
+    if (!body || !nav) return;
+    if (!me) { nav.classList.add('hidden'); body.innerHTML = '<div class="text-gray-400 text-center py-4">وارد نشده‌اید.</div>'; return; }
+    nav.classList.remove('hidden');
+    var p = players.find(function (x) { return String(x.code).toLowerCase() === String(me.code).toLowerCase(); });
+    if (!p) {
+        body.innerHTML = "<div class=\"card p-4\" style=\"--c:252 211 77\"><div class=\"font-bold text-yellow-300\">" + esc(me.name) + "</div><div class=\"text-sm text-gray-400 mt-1\">اطلاعات این حساب در لیست اعضا ثبت نشده.</div></div>";
+        return;
+    }
+    body.innerHTML = "<div class=\"card p-4\" style=\"--c:252 211 77\"><div class=\"font-bold text-yellow-300 text-lg\">" + esc(nm(p)) + "</div><div class=\"text-sm text-gray-300 mt-1\">" + esc(p.realName) + " · " + esc(p.role) + "</div><div class=\"text-xs text-gray-400 mt-2\">کد بازی: <span dir=\"ltr\" class=\"font-mono text-yellow-200\">" + esc(p.code) + "</span></div><div class=\"text-xs text-green-300 mt-1 font-bold\">فعالیت: " + esc(p.activity) + "</div></div>";
+}
+
+/* ============ ADMIN ============ */
+var openAdminModal = function () { $('adminModal').classList.remove('hidden'); $('adminModal').classList.add('flex'); };
+var closeAdminModal = function () { $('adminModal').classList.add('hidden'); $('adminModal').classList.remove('flex'); };
+
+function grantAdmin() {
+    isAdmin = true;
+    document.body.classList.add('admin');
+    $('adminLoginBox').classList.add('hidden');
+    $('adminDashboard').classList.remove('hidden');
+    buildAdminTabs();
+    renderAdminAll();
+    renderBracket();
+    renderArchive();
+    renderEdu();
+    renderNews();
+    renderMe();
+    updateWhoBox();
+    if (adminPassMem && AUTH_URL) syncNow(true);
+}
+function authMsg(t, bad) {
+    var m = $('authMsg');
+    if (!m) return;
+    m.textContent = t;
+    m.style.color = bad ? '#fda4af' : '#99f6e4';
+}
+function sendCode() {
+    if (!AUTH_URL) { authMsg('در حالت لوکال غیرفعال است.', true); return; }
+    var btn = $('sendCodeBtn');
+    btn.disabled = true;
+    authMsg('در حال ارسال کد...');
+    fetch(AUTH_URL + '/send', { method: 'POST' }).then(function (r) { return r.json(); }).then(function (d) {
+        btn.disabled = false;
+        if (!d.ok) { authMsg('ارسال کد ناموفق بود.', true); return; }
+        authTok = { exp: d.exp, sig: d.sig };
+        authMsg('کد به تلگرام فرستاده شد. ۵ دقیقه اعتبار دارد.');
+        $('adminPasswordInput').focus();
+    }).catch(function () { btn.disabled = false; authMsg('اتصال به سرور برقرار نشد.', true); });
+}
+function verifyAdmin() {
+    if (!AUTH_URL) {
+        if ($('adminPasswordInput').value !== ADMIN_PASS) { alert('رمز عبور اشتباه است!'); return; }
+        adminPassMem = $('adminPasswordInput').value;
+        grantAdmin();
+        return;
+    }
+    if (!authTok) { authMsg('اول روی «ارسال کد به تلگرام» بزن.', true); return; }
+    fetch(AUTH_URL + '/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: $('adminPasswordInput').value.trim(), exp: authTok.exp, sig: authTok.sig })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d.ok) { authTok = null; adminPassMem = $('adminPasswordInput').value; grantAdmin(); }
+        else authMsg('کد اشتباه یا منقضی شده است.', true);
+    }).catch(function () { authMsg('اتصال به سرور برقرار نشد.', true); });
+}
+function logoutAdmin() {
+    isAdmin = false;
+    adminPassMem = null;
+    document.body.classList.remove('admin');
+    $('adminLoginBox').classList.remove('hidden');
+    $('adminDashboard').classList.add('hidden');
+    $('adminPasswordInput').value = '';
+    closeAdminModal();
+    renderBracket();
+    renderArchive();
+    renderEdu();
+    updateWhoBox();
+}
+
+function buildAdminTabs() {
+    var tabs = [
+        { k: 'players', i: '👥', l: 'بازیکنان' },
+        { k: 'top', i: '🏆', l: 'نفرات برتر' },
+        { k: 'tour', i: '⚔️', l: 'تورنمنت' },
+        { k: 'teams', i: '🛡️', l: 'تیم‌ها' },
+        { k: 'score', i: '📊', l: 'نمرات' },
+        { k: 'stats', i: '📈', l: 'آمار' },
+        { k: 'edu', i: '📚', l: 'آموزش' },
+        { k: 'news', i: '📢', l: 'اخبار' },
+        { k: 'log', i: '📝', l: 'لاگ‌ها' }
+    ];
+    $('adminTabs').innerHTML = tabs.map(function (t, i) {
+        return "<button data-tab=\"" + t.k + "\" onclick=\"showTab('" + t.k + "')\" class=\"tab" + (i === 0 ? ' on' : '') + "\"><span class=\"i\">" + t.i + "</span>" + t.l + "</button>";
+    }).join('');
+    var content = $('adminContent');
+    content.innerHTML = tabs.map(function (t) {
+        return "<div id=\"tab-" + t.k + "\" class=\"" + (t.k === 'players' ? '' : 'hidden') + " space-y-3\"></div>";
+    }).join('');
+    $('tab-players').innerHTML = '<div id="adminPlayersList" class="space-y-2"></div><button onclick="addPlayer()" class="btn w-full mt-3">➕ افزودن بازیکن جدید</button>';
+    $('tab-top').innerHTML = '<div id="adminTop" class="space-y-2"></div>';
+    $('tab-tour').innerHTML = '<div id="adminTour" class="space-y-2"></div>';
+    $('tab-teams').innerHTML = '<div id="adminTeams" class="space-y-2"></div>';
+    $('tab-score').innerHTML = '<div id="adminScore" class="space-y-2"></div>';
+    $('tab-stats').innerHTML = '<div id="adminStats" class="space-y-2"></div>';
+    $('tab-edu').innerHTML = '<div id="adminEdu" class="space-y-2"></div>';
+    $('tab-news').innerHTML = '<div id="adminNews" class="space-y-2"></div>';
+    $('tab-log').innerHTML = '<div id="adminLog" class="space-y-2"></div>';
+}
+
+function showTab(n) {
+    ['players', 'top', 'tour', 'teams', 'score', 'stats', 'edu', 'news', 'log'].forEach(function (t) {
+        var el = $('tab-' + t);
+        if (el) el.classList.toggle('hidden', t !== n);
+    });
+    var tabs = document.querySelectorAll('.tab[data-tab]');
+    Array.prototype.forEach.call(tabs, function (b) { b.classList.toggle('on', b.dataset.tab === n); });
+    if (n === 'stats') renderAdminStats();
+    if (n === 'edu') renderAdminEdu();
+    if (n === 'log') renderAdminLog();
+    if (n === 'news') renderAdminNews();
+    if (n === 'teams') renderAdminTeams();
+    if (n === 'score') renderAdminScore();
+    if (n === 'top') renderAdminTop();
+    if (n === 'tour') renderAdminTour();
+}
+
+function renderAdminAll() {
+    renderAdminPlayersList();
+    renderAdminTop();
+    renderAdminTour();
+    renderAdminTeams();
+    renderAdminScore();
+    renderAdminStats();
+    renderAdminEdu();
+    renderAdminNews();
+    renderAdminLog();
+}
+
+function renderAdminPlayersList() {
+    var box = $('adminPlayersList');
+    if (!box) return;
+    if (!players.length) { box.innerHTML = '<div class="text-sm text-gray-400 text-center py-3">لیست خالی است.</div>'; return; }
+    box.innerHTML = players.map(function (p, i) {
+        return "\n    <div class=\"flex justify-between items-center bg-black/40 p-2 rounded-lg border border-orange-300/20 text-sm\">\n      <div class=\"min-w-0\"><span class=\"font-bold text-white\">" + esc(p.gameName) + "</span> <span class=\"text-xs text-gray-400\">(" + esc(p.realName) + ")</span></div>\n      <div class=\"flex gap-2 items-center\">\n        <input type=\"number\" min=\"0\" max=\"99\" step=\"any\" title=\"قدرت\" placeholder=\"قدرت\" value=\"" + (typeof p.power === 'number' ? p.power : '') + "\" onchange=\"setPower(" + i + ",this.value)\" class=\"inp !w-16 !py-1 text-center\">\n        <button onclick=\"editPlayer(" + i + ")\" class=\"bg-blue-600/50 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs\">ویرایش</button>\n        <button onclick=\"deletePlayer(" + i + ")\" class=\"bg-rose-500/50 hover:bg-rose-500 text-white px-2 py-1 rounded text-xs\">حذف</button>\n      </div>\n    </div>";
+    }).join('');
+}
+
+function setPower(i, v) {
+    if (!players[i]) return;
+    var n = parseFloat(v);
+    if (isNaN(n)) delete players[i].power;
+    else players[i].power = n;
+    save('ep_players', players);
+    filterPlayers();
+}
+function deletePlayer(i) {
+    if (!confirm('این بازیکن حذف شود؟')) return;
+    var p = players[i];
+    if (p) {
+        if (confirm('به آرشیو اعضای رفته منتقل شود؟')) {
+            archive.unshift({ realName: p.realName, gameName: p.gameName, bale: p.bale, code: p.code, date: new Date().toISOString().slice(0, 10), reason: 'حذف توسط مدیر' });
+            saveArchive();
+            renderArchive();
+        }
+        players.splice(i, 1);
+        teams.forEach(function (t) { t.m = t.m.map(function (x) { return x === p.id ? '' : x; }); });
+        topIds = topIds.map(function (x) { return x === p.id ? '' : x; });
+        save('ep_teams', teams);
+        save('ep_top', topIds);
+        save('ep_players', players);
+        renderAdminAll();
+        renderAll();
+    }
+}
+function addPlayer() {
+    var f = prompt('نام بازی (gameName):');
+    if (!f) return;
+    players.push({ id: uid(), realName: '', gameName: f, bale: '-', phone: '', rank: '-', role: 'عضو عادی', code: '-', activity: '100%' });
+    save('ep_players', players);
+    renderAdminAll();
+    renderAll();
+    editPlayer(players.length - 1);
+}
+function editPlayer(i) {
+    var p = players[i];
+    if (!p) return;
+    var realName = prompt('نام واقعی:', p.realName); if (realName === null) return;
+    var gameName = prompt('نام بازی:', p.gameName); if (gameName === null) return;
+    var bale = prompt('آیدی بله:', p.bale); if (bale === null) return;
+    var phone = prompt('شماره:', p.phone || ''); if (phone === null) return;
+    var rank = prompt('درجه:', p.rank); if (rank === null) return;
+    var role = prompt('نقش:', p.role); if (role === null) return;
+    var code = prompt('کد بازی:', p.code); if (code === null) return;
+    var activity = prompt('فعالیت (درصد):', p.activity); if (activity === null) return;
+    var powerStr = prompt('قدرت (0-99):', p.power != null ? p.power : ''); if (powerStr === null) return;
+    Object.assign(p, { realName: realName, gameName: gameName, bale: bale, phone: phone, rank: rank, role: role, code: code, activity: activity });
+    var power = parseFloat(powerStr);
+    if (!isNaN(power)) p.power = power; else delete p.power;
+    save('ep_players', players);
+    renderAdminAll();
+    renderAll();
+}
+
+function renderAdminTop() {
+    var box = $('adminTop');
+    if (!box) return;
+    box.innerHTML = '<p class="text-xs text-gray-400 mb-2">۱۰ جایگاه برتر را می‌توانی دستی انتخاب کنی. خالی = خودکار.</p>' + topIds.map(function (id, i) {
+        var opts = '<option value="">— خودکار —</option>' + players.map(function (p) {
+            return "<option value=\"" + p.id + "\"" + (p.id === id ? ' selected' : '') + ">" + esc(p.gameName) + " (" + esc(p.realName) + ")</option>";
+        }).join('');
+        return "\n        <div class=\"bg-black/30 p-2 rounded-lg flex items-center gap-2\">\n          <span class=\"w-6 h-6 rounded-full bg-yellow-400/20 text-yellow-300 text-xs font-bold flex items-center justify-center\">" + (i + 1) + "</span>\n          <select onchange=\"setTop(" + i + ",this.value)\" class=\"inp flex-1\">" + opts + "</select>\n        </div>";
+    }).join('');
+}
+function setTop(i, id) {
+    topIds[i] = id;
+    save('ep_top', topIds);
+    renderTopPlayers();
+}
+
+function renderAdminTeams() {
+    var box = $('adminTeams');
+    if (!box) return;
+    box.innerHTML = teams.map(function (t, ti) {
+        return "\n        <div class=\"bg-black/30 p-3 rounded-xl border border-orange-300/20 space-y-2\" style=\"--c:" + TEAM_COLORS[ti] + "\">\n          <input value=\"" + esc(t.name) + "\" onchange=\"setTeamName(" + ti + ",this.value)\" class=\"inp !py-1 font-bold\" style=\"color:rgb(" + TEAM_COLORS[ti] + ")\">\n          " + t.m.map(function (id, si) {
+            var opts = '<option value="">— خالی —</option>' + players.map(function (p) {
+                return "<option value=\"" + p.id + "\"" + (p.id === id ? ' selected' : '') + ">" + esc(p.gameName) + "</option>";
+            }).join('');
+            return "<select onchange=\"setTeamSlot(" + ti + "," + si + ",this.value)\" class=\"inp !py-1 text-sm\">" + opts + "</select>";
+        }).join('') + "\n        </div>";
+    }).join('');
+}
+function setTeamName(i, v) {
+    teams[i].name = v.trim();
+    save('ep_teams', teams);
+    renderTeams();
+}
+function setTeamSlot(ti, si, id) {
+    teams[ti].m[si] = id;
+    save('ep_teams', teams);
+    renderTeams();
+}
+
+function renderAdminScore() {
+    var box = $('adminScore');
+    if (!box) return;
+    box.innerHTML = "\n      <div class=\"flex items-center gap-2 mb-2\">\n        <select onchange=\"selW=+this.value;renderAdminScore()\" class=\"inp !w-auto\">" + weeks.map(function (w, i) { return "<option value=\"" + i + "\"" + (i === selW ? ' selected' : '') + ">" + esc(w.label) + "</option>"; }).join('') + "</select>\n        <button onclick=\"addWeek()\" class=\"btn text-xs\">➕ هفته جدید</button>\n      </div>\n      <div class=\"text-xs text-gray-400 mb-2\">نمره و تعداد چت هر بازیکن را وارد کن.</div>\n      " + players.map(function (p) {
+        var w = weeks[selW] || { scores: {}, chats: {} };
+        return "\n          <div class=\"bg-black/30 p-2 rounded-lg flex items-center gap-2 text-sm\">\n            <span class=\"flex-1 truncate text-white\">" + esc(p.gameName) + "</span>\n            <input type=\"number\" placeholder=\"نمره\" value=\"" + (w.scores[p.id] || '') + "\" onchange=\"setScore('" + p.id + "','scores',this.value)\" class=\"inp !w-20 !py-1 text-center\">\n            <input type=\"number\" placeholder=\"چت\" value=\"" + (w.chats[p.id] || '') + "\" onchange=\"setScore('" + p.id + "','chats',this.value)\" class=\"inp !w-20 !py-1 text-center\">\n          </div>";
+    }).join('');
+}
+function addWeek() {
+    var label = prompt('نام هفته:', 'هفته ' + (weeks.length + 1));
+    if (!label) return;
+    weeks.push({ label: label, scores: {}, chats: {} });
+    save('ep_weeks', weeks);
+    selW = weeks.length - 1;
+    renderAdminScore();
+    renderAnalysis();
+}
+function setScore(id, k, v) {
+    if (!weeks[selW]) weeks[selW] = { label: 'هفته', scores: {}, chats: {} };
+    var n = parseFloat(v);
+    if (isNaN(n)) delete weeks[selW][k][id];
+    else weeks[selW][k][id] = n;
+    save('ep_weeks', weeks);
+    renderAnalysis();
+}
+
+function renderAdminStats() {
+    var box = $('adminStats');
+    if (!box) return;
+    box.innerHTML = "\n      <div class=\"card p-4\" style=\"--c:251 113 133\">\n        <div class=\"font-bold text-white mb-2\">اطلاعات کلی</div>\n        <div class=\"text-sm text-gray-300\">بازیکنان: " + players.length + "</div>\n        <div class=\"text-sm text-gray-300\">تیم‌ها: " + teams.length + "</div>\n        <div class=\"text-sm text-gray-300\">هفته‌های ثبت‌شده: " + weeks.length + "</div>\n        <div class=\"text-sm text-gray-300\">اعلان‌ها: " + anns.length + "</div>\n        <div class=\"text-sm text-gray-300\">آموزش‌ها: " + tactics.length + "</div>\n        <div class=\"text-sm text-gray-300\">آرشیو: " + archive.length + "</div>\n      </div>\n      <div class=\"card p-4\" style=\"--c:251 113 133\">\n        <div class=\"font-bold text-white mb-2\">عملیات</div>\n        <button onclick=\"exportData()\" class=\"btn w-full mb-2\">📤 خروجی JSON</button>\n        <button onclick=\"importData()\" class=\"btn w-full mb-2 !bg-blue-700\">📥 ورود از JSON</button>\n        <button onclick=\"syncNow(true)\" class=\"btn w-full mb-2 !bg-emerald-700\">🔄 همگام‌سازی با سرور</button>\n        <button onclick=\"clearAll()\" class=\"btn w-full !bg-rose-700\">🗑️ پاک کردن همه داده‌ها</button>\n      </div>";
+}
+function exportData() {
+    var dump = {
+        players: players, teams: teams, topIds: topIds, weeks: weeks,
+        anns: anns, events: events, tactics: tactics, archive: archive, bracket: B
+    };
+    var blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'unity-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+}
+function importData() {
+    var input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json';
+    input.onchange = function () {
+        var f = input.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+            try {
+                var d = JSON.parse(reader.result);
+                if (d.players) { players = d.players; save('ep_players', players); }
+                if (d.teams) { teams = d.teams; save('ep_teams', teams); }
+                if (d.topIds) { topIds = d.topIds; save('ep_top', topIds); }
+                if (d.weeks) { weeks = d.weeks; save('ep_weeks', weeks); }
+                if (d.anns) { anns = d.anns; save('ep_anns', anns); }
+                if (d.events) { events = d.events; save('ep_events', events); }
+                if (d.tactics) { tactics = d.tactics; save('ep_tactics', tactics); }
+                if (d.archive) { archive = d.archive; saveArchive(); }
+                if (d.bracket) { B = d.bracket; save('ep_bracket', B); }
+                renderAdminAll();
+                renderAll();
+                toast('وارد شد ✓');
+            } catch (e) { toast('فایل نامعتبر', true); }
+        };
+        reader.readAsText(f);
+    };
+    input.click();
+}
+function clearAll() {
+    if (!confirm('همه داده‌ها پاک شود؟ قابل بازگشت نیست.')) return;
+    if (!confirm('مطمئنی؟')) return;
+    ['ep_players', 'ep_teams', 'ep_top', 'ep_weeks', 'ep_anns', 'ep_events', 'ep_tactics', 'ep_archive', 'ep_bracket'].forEach(function (k) { localStorage.removeItem(k); });
+    location.reload();
+}
+
+function renderAdminEdu() {
+    var box = $('adminEdu');
+    if (!box) return;
+    box.innerHTML = tactics.map(function (t, i) {
+        return "\n        <div class=\"bg-black/30 p-2 rounded-lg space-y-1\">\n          <input value=\"" + esc(t.title) + "\" onchange=\"setTacticTitle(" + i + ",this.value)\" class=\"inp !py-1 font-bold\" placeholder=\"عنوان\">\n          <textarea onchange=\"setTacticBody(" + i + ",this.value)\" class=\"inp\" rows=\"3\" placeholder=\"متن آموزش...\">" + esc(t.body) + "</textarea>\n          <button onclick=\"delTactic(" + i + ")\" class=\"text-xs bg-rose-500/50 hover:bg-rose-500 text-white px-2 py-1 rounded\">حذف</button>\n        </div>";
+    }).join('') + "<button onclick=\"addTactic()\" class=\"btn w-full mt-2\">➕ آموزش جدید</button>";
+}
+function addTactic() { tactics.push({ title: 'آموزش جدید', body: '' }); save('ep_tactics', tactics); renderAdminEdu(); renderEdu(); }
+function setTacticTitle(i, v) { tactics[i].title = v.trim(); save('ep_tactics', tactics); renderEdu(); }
+function setTacticBody(i, v) { tactics[i].body = v; save('ep_tactics', tactics); renderEdu(); }
+function delTactic(i) { if (confirm('حذف شود؟')) { tactics.splice(i, 1); save('ep_tactics', tactics); renderAdminEdu(); renderEdu(); } }
+
+function renderAdminNews() {
+    var box = $('adminNews');
+    if (!box) return;
+    var list = anns.map(function (a, i) { return Object.assign({ kind: 'ann', idx: i }, a); })
+        .concat(events.map(function (e, i) { return Object.assign({ kind: 'event', idx: i }, e); }));
+    box.innerHTML = list.map(function (x) {
+        return "\n        <div class=\"bg-black/30 p-2 rounded-lg space-y-1\">\n          <div class=\"text-xs text-orange-300\">" + (x.kind === 'event' ? 'رویداد' : 'اعلان') + "</div>\n          <input value=\"" + esc(x.title) + "\" onchange=\"setAnnField('" + x.kind + "'," + x.idx + ",'title',this.value)\" class=\"inp !py-1 font-bold\" placeholder=\"عنوان\">\n          <textarea onchange=\"setAnnField('" + x.kind + "'," + x.idx + ",'body',this.value)\" class=\"inp\" rows=\"2\" placeholder=\"متن...\">" + esc(x.body) + "</textarea>\n          <input value=\"" + esc(x.date || '') + "\" onchange=\"setAnnField('" + x.kind + "'," + x.idx + ",'date',this.value)\" class=\"inp !py-1 text-xs\" placeholder=\"تاریخ\">\n          <button onclick=\"delAnn('" + x.kind + "'," + x.idx + ")\" class=\"text-xs bg-rose-500/50 hover:bg-rose-500 text-white px-2 py-1 rounded\">حذف</button>\n        </div>";
+    }).join('') + "<button onclick=\"addAnn('ann')\" class=\"btn w-full\">➕ اعلان جدید</button><button onclick=\"addAnn('event')\" class=\"btn w-full !bg-blue-700 mt-2\">➕ رویداد جدید</button>";
+}
+function addAnn(kind) {
+    var arr = kind === 'event' ? events : anns;
+    arr.unshift({ title: 'عنوان جدید', body: '', date: new Date().toISOString().slice(0, 10) });
+    save(kind === 'event' ? 'ep_events' : 'ep_anns', arr);
+    renderAdminNews(); renderNews();
+}
+function setAnnField(kind, i, k, v) {
+    var arr = kind === 'event' ? events : anns;
+    arr[i][k] = v;
+    save(kind === 'event' ? 'ep_events' : 'ep_anns', arr);
+    renderNews();
+}
+function delAnn(kind, i) {
+    if (!confirm('حذف شود؟')) return;
+    var arr = kind === 'event' ? events : anns;
+    arr.splice(i, 1);
+    save(kind === 'event' ? 'ep_events' : 'ep_anns', arr);
+    renderAdminNews(); renderNews();
+}
+
+function renderAdminLog() {
+    var box = $('adminLog');
+    if (!box) return;
+    if (!AUTH_URL) { box.innerHTML = '<div class="text-sm text-gray-400 text-center py-4">در حالت لوکال، لاگ‌ها در دسترس نیست.</div>'; return; }
+    box.innerHTML = '<div class="text-sm text-gray-400 text-center py-4">در حال بارگذاری...</div>';
+    fetch(AUTH_URL + '/admin/logs', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pass: adminPassMem })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d.ok) { box.innerHTML = '<div class="text-rose-300 text-center py-4">خطا در دریافت لاگ‌ها</div>'; return; }
+        if (!d.logs.length) { box.innerHTML = '<div class="text-gray-400 text-center py-4">لاگی موجود نیست.</div>'; return; }
+        box.innerHTML = '<div class="flex justify-between mb-2"><span class="text-xs text-gray-400">' + d.logs.length + ' رویداد</span><button onclick="clearLogs()" class="text-xs bg-rose-500/50 hover:bg-rose-500 text-white px-2 py-1 rounded">پاک کردن</button></div>' +
+            d.logs.map(function (l) {
+                var d2 = new Date(l.t);
+                return "<div class=\"bg-black/30 p-2 rounded-lg text-sm flex justify-between\"><span class=\"text-white\">" + esc(l.n) + "</span><span class=\"text-xs text-gray-400\">" + esc(l.k) + " · " + d2.toLocaleString('fa') + "</span></div>";
+            }).join('');
+    }).catch(function () { box.innerHTML = '<div class="text-rose-300 text-center py-4">اتصال برقرار نشد.</div>'; });
+}
+function clearLogs() {
+    if (!confirm('همه لاگ‌ها پاک شوند؟')) return;
+    fetch(AUTH_URL + '/admin/clear', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pass: adminPassMem })
+    }).then(function () { renderAdminLog(); });
+}
+
+/* ============ INIT ============ */
+function init() {
+    if (me && !me.admin) {
+        $('gate').classList.add('hidden');
+        document.body.classList.remove('locked');
+        renderAll();
+        updateWhoBox();
+    } else if (me && me.admin) {
+        $('gateAdminBox').classList.remove('hidden');
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeProfile();
+    });
+
+    buildAdminTabs();
+    renderAll();
+
+    var navs = document.querySelectorAll('nav a[href^="#"]');
+    Array.prototype.forEach.call(navs, function (a) {
+        a.addEventListener('click', function () {
+            var all = document.querySelectorAll('nav a');
+            Array.prototype.forEach.call(all, function (x) { x.classList.remove('on'); });
+            a.classList.add('on');
+        });
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
+}

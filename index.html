@@ -110,11 +110,13 @@ body>div.max-w-5xl{position:relative;z-index:1}
     </div>
     <p id="gateMsg" class="text-xs text-rose-300 min-h-[1rem] relative z-10"></p>
     <div class="relative z-10 pt-2 border-t border-white/10">
-        <button id="gateAdminLink" onclick="gateToggleAdmin()" class="text-[11px] text-gray-400 hover:text-orange-300 transition">ورود مدیر</button>
-        <!-- کادر رمز مدیر با استایل مستقیم برای جلوگیری از خطای نمایش -->
-        <div id="gateAdminBox" class="space-y-2 mt-2" style="display: none;">
-          <input id="gateAdminPass" type="password" class="inp text-center" placeholder="رمز مدیر" onkeydown="if(event.key==='Enter')gateAdminLogin()">
-          <button onclick="gateAdminLogin()" class="w-full bg-white/10 hover:bg-white/20 text-white py-2 rounded-xl text-sm transition">ورود با رمز مدیر</button>
+        <!-- دکمه ورود مدیر با کد مستقیم برای باز کردن کادر -->
+        <button id="gateAdminLink" onclick="var b=document.getElementById('gateAdminBox'); b.style.display = (b.style.display === 'block') ? 'none' : 'block';" class="text-xs font-bold text-orange-400 underline decoration-dotted underline-offset-4">ورود مدیر</button>
+        
+        <!-- کادر رمز مدیر -->
+        <div id="gateAdminBox" class="space-y-2 mt-3" style="display: none;">
+          <input id="gateAdminPass" type="password" class="inp text-center bg-black/50 border-orange-500/50" placeholder="رمز مدیر" onkeydown="if(event.key==='Enter')gateAdminLogin()">
+          <button onclick="gateAdminLogin()" class="w-full bg-white/10 hover:bg-white/20 text-white py-2 rounded-xl text-sm transition">تایید و ورود</button>
         </div>
     </div>
   </div>
@@ -208,12 +210,4 @@ body>div.max-w-5xl{position:relative;z-index:1}
     </div>
     <div id="adminDashboard" class="hidden flex-1 flex-col overflow-hidden">
       <div id="adminTabs" class="flex gap-1 px-2 py-2 overflow-x-auto border-b border-white/10"></div>
-      <div id="adminContent" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
-    </div>
-  </div>
-</div>
-
-<script>
-"use strict";
-var ADMIN_PASS = "UNITY ADMIN";              
-var AUTH_URL = "https://unity-
+      <div id="adminContent" cl

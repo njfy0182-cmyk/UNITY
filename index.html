@@ -12,14 +12,14 @@ function showErr(msg) {
 window.addEventListener('error', function (e) { showErr('خطای جاوااسکریپت: ' + e.message + ' (خط ' + e.lineno + ')'); });
 window.addEventListener('load', function () {
   setTimeout(function () {
-    if (typeof renderAll !== 'function') showErr('فایل app.js ناقص یا قدیمی آپلود شده. آن را دوباره کنار index.html آپلود کن.');
+    if (typeof renderAll !== 'function') showErr('فایل app.js ناقص یا قدیمی آپلود شده. آن را دوباره (با Upload files، نه کپی و پیست) کنار index.html آپلود کن.');
   }, 600);
 });
 </script>
 <link rel="manifest" href="manifest.webmanifest">
-<!-- آیکون تب مرورگر (Favicon) -->
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<!-- آیکون تب مرورگر -->
+<link rel="icon" type="image/png" href="Logo.png">
+<link rel="apple-touch-icon" href="Logo.png">
 
 <meta name="theme-color" content="#1a0a05">
 <meta name="mobile-web-app-capable" content="yes">
@@ -125,7 +125,7 @@ body>div.max-w-5xl{position:relative;z-index:1}
 <body class="p-3 md:p-8 locked">
 
 <!-- واترمارک لوگو در پس‌زمینه کل سایت -->
-<img src="logo.png" alt="" class="bg-logo">
+<img src="Logo.png" alt="" class="bg-logo">
 
 <div class="stone st-tl" aria-hidden="true"></div><div class="stone st-tr" aria-hidden="true"></div><div class="stone st-bl" aria-hidden="true"></div><div class="stone st-br" aria-hidden="true"></div>
 
@@ -134,7 +134,7 @@ body>div.max-w-5xl{position:relative;z-index:1}
   <div class="glass rounded-3xl p-6 w-full max-w-sm text-center space-y-4 relative overflow-hidden">
     
     <!-- لوگو در صفحه ورود -->
-    <img src="logo.png" alt="UNITY Logo" class="w-32 h-32 mx-auto drop-shadow-[0_0_20px_rgba(249,115,22,0.6)] relative z-10 transition-transform hover:scale-105 duration-300">
+    <img src="Logo.png" alt="UNITY Logo" class="w-32 h-32 mx-auto drop-shadow-[0_0_20px_rgba(249,115,22,0.6)] relative z-10 transition-transform hover:scale-105 duration-300">
     
     <h1 class="text-2xl font-black grad-text relative z-10">ورود اعضای UNITY</h1>
     <p class="text-xs text-gray-400 leading-6 relative z-10">این سایت فقط برای اعضای کلن UNITY است. کد بازی خودت و کد ورود تیم را وارد کن.</p>
@@ -162,7 +162,7 @@ body>div.max-w-5xl{position:relative;z-index:1}
 <!-- ===== HEADER ===== -->
 <header class="glass rounded-2xl p-6 text-center relative overflow-hidden shadow-2xl hdr-glow">
   <!-- لوگو در هدر اصلی -->
-  <img src="logo.png" alt="UNITY Logo" class="w-28 h-28 mx-auto mb-3 drop-shadow-[0_0_25px_rgba(249,115,22,0.7)] transition-transform hover:scale-105 duration-300">
+  <img src="Logo.png" alt="UNITY Logo" class="w-28 h-28 mx-auto mb-3 drop-shadow-[0_0_25px_rgba(249,115,22,0.7)] transition-transform hover:scale-105 duration-300">
   
   <h1 class="text-4xl md:text-5xl font-black grad-text mb-2 drop-shadow-md">کلن UNITY</h1>
   <p class="text-gray-400 text-sm md:text-base">جستجوی بازیکنان، تورنمنت و ترکیب تیم‌ها</p>
@@ -243,6 +243,6 @@ body>div.max-w-5xl{position:relative;z-index:1}
 <div id="adminModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-2 sm:p-4 z-50">
   <div class="glass rounded-2xl w-full max-w-2xl max-h-[94vh] flex flex-col overflow-hidden">
     <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
-      <h3 class="text-lg font-black text-orange-400 flex items-center gap-2"><img src="logo.png" class="w-6 h-6 rounded-full"> ⚙️ پنل مدیریت</h3>
+      <h3 class="text-lg font-black text-orange-400 flex items-center gap-2"><img src="Logo.png" class="w-6 h-6 rounded-full"> ⚙️ پنل مدیریت</h3>
       <div class="flex items-center gap-2">
-        <button onclick="logoutAdmin()" class="adm text-xs px-3 py-1.5 ro
+        <button onclick="logoutAdmin()" class="adm

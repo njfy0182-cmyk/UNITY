@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+function showErr(msg) {
+  var d = document.getElementById('errBanner');
+  if (!d) { d = document.createElement('div'); d.id = 'errBanner'; d.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#7f1d1d;color:#fff;padding:10px 12px;font:13px sans-serif;direction:rtl;white-space:pre-wrap'; (document.body || document.documentElement).appendChild(d); }
+  d.textContent += msg + '\n';
+}
+window.addEventListener('error', function (e) { showErr('خطای جاوااسکریپت: ' + e.message + ' (خط ' + e.lineno + ')'); });
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    if (typeof renderAll !== 'function') showErr('فایل app.js ناقص یا قدیمی آپلود شده. آن را دوباره کنار index.html آپلود کن.');
+  }, 600);
+});
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<!-- آیکون تب مرورگر (Favicon) -->
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+
+<meta name="theme-color" content="#1a0a05">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="UNITY">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>کلن UNITY | تورنمنت‌ها و جستجوی اعضا</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Vazirmatn',sans-serif;background:radial-gradient(900px 500px at 0% 0%,rgba(234,88,12,.35),transparent 60%),radial-gradient(800px 500px at 100% 100%,rgba(245,158,11,.28),transparent 60%),linear-gradient(160deg,#140803 0%,#1c0d05 55%,#180a04 100%) fixed;color:#f3f4f6;min-height:100vh}
+.glass{background:rgba(28,13,5,.72);backdrop-filter:blur(14px);border:1px solid rgba(251,146,60,.22)}
+.sec{--c:249 115 22;background:linear-gradient(180deg,rgb(var(--c)/.10),rgba(28,13,5,.8));border:1px solid rgb(var(--c)/.3);border-top:3px solid rgb(var(--c));border-radius:1.5rem;padding:1.5rem;scroll-margin-top:5.5rem;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.sec h2{color:rgb(var(--c));font-weight:800;font-size:1.25rem}
+.s-search{--c:249 115 22}.s-tour{--c:234 88 12}.s-top{--c:251 191 36}.s-teams{--c:245 158 11}.s-analysis{--c:194 65 12}.s-stats{--c:251 113 133}.s-archive{--c:148 163 184}.s-edu{--c:217 119 6}.s-me{--c:252 211 77}.s-news{--c:251 113 133}
+.pbar{height:16px;border-radius:999px;background:rgba(0,0,0,.55);padding:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.pfill{height:100%;border-radius:999px;background:linear-gradient(90deg,#fcd34d,#f59e0b 50%,#ea580c);transition:width .6s}
+.card{background:rgba(12,6,3,.55);border:1px solid rgb(var(--c)/.3);border-radius:16px;transition:.25s}
+.card:hover{border-color:rgb(var(--c)/.7);transform:translateY(-2px)}
+.nv{border:1px solid rgb(var(--c)/.4);color:rgb(var(--c));padding:.5rem 1rem;border-radius:999px;font-size:.85rem;font-weight:700;white-space:nowrap;transition:.2s}
+.nv:hover{background:rgb(var(--c)/.18)}
+.nv.on{background:rgb(var(--c));color:#1a0a05;box-shadow:0 0 18px rgb(var(--c)/.45)}
+.inp{width:100%;background:rgba(12,6,3,.7);border:1px solid rgba(251,146,60,.28);border-radius:.8rem;padding:.5rem .75rem;font-size:.85rem;color:#fff}
+.inp:focus,.slot:focus-within{outline:none;border-color:rgb(var(--c,249 115 22))}
+.inp option{background:#1c0d05}
+.btn{background:linear-gradient(135deg,#ea580c,#f59e0b);color:#fff;font-weight:700;border-radius:.7rem;padding:.5rem 1rem;font-size:.85rem;transition:.2s}
+.btn:hover{filter:brightness(1.15)}
+.adm{display:none!important}body.admin .adm{display:revert!important}
+.rnd{display:flex;flex-direction:column;justify-content:space-around;gap:12px;min-width:165px}
+.mt{display:flex;flex-direction:column;gap:3px}
+.slot{display:flex;align-items:center;gap:4px;background:rgba(12,6,3,.6);border:1px solid rgb(var(--c)/.28);border-radius:10px;padding:4px 8px;font-size:12px;min-height:32px}
+.slot.win{background:rgb(var(--c)/.25);border-color:rgb(var(--c));font-weight:700}
+.slot.lose{opacity:.5;text-decoration:line-through}
+.slot input{background:transparent;border:0;outline:0;color:#fff;width:100%;min-width:0;font:inherit}
+.slot button{color:rgb(var(--c));font-size:13px;opacity:.7}.slot button:hover,.slot.win button{opacity:1}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:66px;padding:.45rem .5rem;border-radius:.8rem;font-size:11px;white-space:nowrap;border:1px solid transparent;color:#fdba74;background:rgba(255,255,255,.04);transition:.2s}
+.tab span.i{font-size:17px;line-height:1}
+.tab:hover{background:rgba(251,146,60,.12)}
+.tab.on{background:linear-gradient(135deg,#ea580c,#f59e0b);color:#fff;box-shadow:0 4px 14px rgba(234,88,12,.35)}
+#adminDashboard:not(.hidden){display:flex}
+#adminModal .glass>div:first-child{flex-shrink:0}
+#adminDashboard{min-height:0}
+#adminTabs{flex-shrink:0;min-height:68px;align-items:stretch;scrollbar-width:none}
+#adminTabs::-webkit-scrollbar{display:none}
+#adminContent{min-height:0}
+.tab{flex-shrink:0;line-height:1.35;padding-bottom:.55rem}
+#adminContent p.text-xs.text-gray-400{background:rgba(255,255,255,.04);border-radius:.7rem;padding:.55rem .75rem;line-height:1.8}
+.lbl{display:block;font-size:11px;color:#9ca3af;margin-bottom:3px}
+.admin-tag{display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:800;color:#431407;background:linear-gradient(135deg,#fcd34d,#f59e0b);padding:1px 7px;border-radius:999px;margin-right:6px;vertical-align:middle;white-space:nowrap}
+.ib{width:34px;height:34px;border-radius:.6rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:14px;color:#e5e7eb;transition:.2s}
+.ib:hover{background:rgba(255,255,255,.14)}
+.ib.on{background:linear-gradient(135deg,#fcd34d,#f59e0b);color:#431407;border-color:transparent}
+.ib.danger:hover{background:rgba(244,63,94,.4)}
+body.locked > div.max-w-5xl{display:none}
+
+.card{position:relative;overflow:hidden;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px 120px at 0% 0%,rgb(var(--c)/.14),transparent 70%);pointer-events:none}
+.card:hover{box-shadow:0 10px 30px rgb(var(--c)/.25),0 0 0 1px rgb(var(--c)/.5),inset 0 1px 0 rgba(255,255,255,.1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sec:not(.hidden) .card,.sec:not(.hidden) .fifa{animation:rise .5s backwards}
+.sec:not(.hidden) .card:nth-child(2){animation-delay:.07s}.sec:not(.hidden) .card:nth-child(3){animation-delay:.14s}.sec:not(.hidden) .card:nth-child(4){animation-delay:.21s}.sec:not(.hidden) .card:nth-child(n+5){animation-delay:.28s}
+@keyframes shine{0%{left:-60%}60%,100%{left:140%}}
+.fifa{max-width:290px;margin:0 auto 16px;padding:18px 18px 14px;border-radius:26px 26px 40px 40px;position:relative;overflow:hidden;color:var(--ft);background:var(--fb);box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.35)}
+.fifa::after{content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:rotate(20deg);animation:shine 4s 1s infinite;pointer-events:none}
+.t-g{--fb:linear-gradient(160deg,#fde68a,#f59e0b 55%,#b45309);--ft:#3b2305}
+.t-s{--fb:linear-gradient(160deg,#f8fafc,#94a3b8 55%,#475569);--ft:#0f172a}
+.t-b{--fb:linear-gradient(160deg,#fdba74,#c2410c 55%,#7c2d12);--ft:#2b0f04}
+.t-x{--fb:linear-gradient(160deg,#ea580c,#f59e0b 60%,#fcd34d);--ft:#fff}
+.fifa-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fifa-r b{display:block;font-size:46px;line-height:1;font-weight:900}
+.fifa-r span{font-size:12px;font-weight:800;opacity:.8}
+.fifa-av{width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;box-shadow:inset 0 0 0 3px rgba(255,255,255,.5)}
+.fifa-adm{position:absolute;top:10px;left:12px;font-size:10px;font-weight:900;background:#431407;color:#fde68a;padding:2px 8px;border-radius:999px}
+.fifa-nm{text-align:center;font-weight:900;font-size:20px;margin:10px 0 8px;border-bottom:2px solid rgba(0,0,0,.18);padding-bottom:8px;unicode-bidi:plaintext}
+.fifa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px;text-align:center}
+.fifa-grid b{display:block;font-size:17px;font-weight:900}.fifa-grid span{font-size:10px;font-weight:800;opacity:.75}
+.fifa-jd{text-align:center;font-size:10px;opacity:.7;margin-top:8px;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* استایل لوگوی پس‌زمینه (واترمارک) */
+.bg-logo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80vw;
+    max-width: 800px;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 0;
+    filter: grayscale(20%);
+}
+
+.stone{position:fixed;width:clamp(90px,26vw,170px);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234b5563'/%3E%3Cstop offset='.55' stop-color='%232a323d'/%3E%3Cstop offset='1' stop-color='%23151b23'/%3E%3C/linearGradient%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M0 0H182L170 24L152 30L144 60L120 68L106 94L80 102L66 130L40 138L32 168L0 182Z' fill='url(%23g)' stroke='%230b1016' stroke-width='2'/%3E%3Cpath d='M0 0H120L96 20L70 26L52 50L28 56L16 84L0 92Z' fill='%23fff' opacity='.06'/%3E%3Cpath d='M182 0L170 24L152 30L144 60' fill='none' stroke='%23fff' opacity='.12' stroke-width='2'/%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 6L40 30L34 52L66 66L60 90L70 108L52 126L30 150' stroke='%23f97316' stroke-width='5' opacity='.6' filter='url(%23b)'/%3E%3Cpath d='M10 6L40 30L34 52L66 66L60 90L70 108L52 126L30 150' stroke='%23fb923c' stroke-width='1.8'/%3E%3Cpath d='M34 52L12 74L20 100L4 120' stroke='%23f97316' stroke-width='1.4'/%3E%3Cpath d='M66 66L104 58L124 38L144 34' stroke='%23f97316' stroke-width='1.4'/%3E%3Cpath d='M60 90L40 104L44 128' stroke='%23fb923c' stroke-width='1.1'/%3E%3C/g%3E%3Ccircle cx='120' cy='22' r='1.6' fill='%23fb923c'/%3E%3Ccircle cx='88' cy='70' r='1.3' fill='%23f97316'/%3E%3Ccircle cx='30' cy='100' r='1.2' fill='%23fb923c'/%3E%3Ccircle cx='140' cy='48' r='1.2' fill='%23f97316'/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none;z-index:0;animation:vein 4s ease-in-out infinite}
+.st-tl{top:0;left:0}.st-tr{top:0;right:0;transform:scaleX(-1)}.st-bl{bottom:0;left:0;transform:scaleY(-1)}.st-br{bottom:0;right:0;transform:scale(-1,-1)}
+@keyframes vein{0%,100%{filter:drop-shadow(0 0 3px rgba(249,115,22,.5))}50%{filter:drop-shadow(0 0 10px rgba(249,115,22,.95))}}
+body>div.max-w-5xl{position:relative;z-index:1}
+.hdr-glow{background:radial-gradient(circle at 50% 0,rgba(251,146,60,.22),transparent 70%),rgba(28,13,5,.72)}
+.grad-text{background:linear-gradient(135deg,#fcd34d,#f59e0b 60%,#ea580c);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="p-3 md:p-8 locked">
+
+<!-- واترمارک لوگو در پس‌زمینه کل سایت -->
+<img src="logo.png" alt="" class="bg-logo">
+
+<div class="stone st-tl" aria-hidden="true"></div><div class="stone st-tr" aria-hidden="true"></div><div class="stone st-bl" aria-hidden="true"></div><div class="stone st-br" aria-hidden="true"></div>
+
+<!-- ===== GATE ===== -->
+<div id="gate" class="fixed inset-0 z-[100] flex items-center justify-center p-4 overflow-y-auto" style="background:radial-gradient(900px 500px at 0% 0%,rgba(234,88,12,.4),transparent 60%),radial-gradient(800px 500px at 100% 100%,rgba(245,158,11,.3),transparent 60%),#140803">
+  <div class="glass rounded-3xl p-6 w-full max-w-sm text-center space-y-4 relative overflow-hidden">
+    
+    <!-- لوگو در صفحه ورود -->
+    <img src="logo.png" alt="UNITY Logo" class="w-32 h-32 mx-auto drop-shadow-[0_0_20px_rgba(249,115,22,0.6)] relative z-10 transition-transform hover:scale-105 duration-300">
+    
+    <h1 class="text-2xl font-black grad-text relative z-10">ورود اعضای UNITY</h1>
+    <p class="text-xs text-gray-400 leading-6 relative z-10">این سایت فقط برای اعضای کلن UNITY است. کد بازی خودت و کد ورود تیم را وارد کن.</p>
+    
+    <div class="relative z-10 space-y-3">
+        <input id="gateCode" class="inp text-center py-3" placeholder="کد بازی شما" autocomplete="off" onkeydown="if(event.key==='Enter')gateLogin()">
+        <input id="gateTeam" type="password" class="inp text-center py-3" placeholder="کد ورود تیم" autocomplete="off" onkeydown="if(event.key==='Enter')gateLogin()">
+        <button onclick="gateLogin()" class="w-full bg-gradient-to-l from-orange-600 to-amber-500 hover:brightness-110 text-white py-3 rounded-xl font-bold transition">ورود</button>
+    </div>
+    
+    <p id="gateMsg" class="text-xs text-rose-300 min-h-[1rem] relative z-10"></p>
+    
+    <div class="relative z-10 pt-2 border-t border-white/10">
+        <button id="gateAdminLink" onclick="gateToggleAdmin()" class="text-[11px] text-gray-400 hover:text-orange-300 transition">ورود مدیر</button>
+        <div id="gateAdminBox" class="hidden space-y-2 mt-2">
+          <input id="gateAdminPass" type="password" class="inp text-center" placeholder="رمز مدیر" onkeydown="if(event.key==='Enter')gateAdminLogin()">
+          <button onclick="gateAdminLogin()" class="w-full bg-white/10 hover:bg-white/20 text-white py-2 rounded-xl text-sm transition">ورود با رمز مدیر</button>
+        </div>
+    </div>
+  </div>
+</div>
+
+<div class="max-w-5xl mx-auto space-y-6 relative z-10">
+
+<!-- ===== HEADER ===== -->
+<header class="glass rounded-2xl p-6 text-center relative overflow-hidden shadow-2xl hdr-glow">
+  <!-- لوگو در هدر اصلی -->
+  <img src="logo.png" alt="UNITY Logo" class="w-28 h-28 mx-auto mb-3 drop-shadow-[0_0_25px_rgba(249,115,22,0.7)] transition-transform hover:scale-105 duration-300">
+  
+  <h1 class="text-4xl md:text-5xl font-black grad-text mb-2 drop-shadow-md">کلن UNITY</h1>
+  <p class="text-gray-400 text-sm md:text-base">جستجوی بازیکنان، تورنمنت و ترکیب تیم‌ها</p>
+  <p class="text-[10px] text-gray-600 mt-1">نسخه ۱.۰</p>
+  <div id="whoBox" class="text-xs text-orange-200 mt-2 font-bold"></div>
+  <button onclick="openAdminModal()" class="absolute top-3 left-3 bg-orange-400/15 hover:bg-orange-500 text-orange-100 hover:text-white px-3 py-2 rounded-xl text-xs md:text-sm transition border border-orange-400/30 backdrop-blur-sm">⚙️ پنل مدیریت</button>
+  <span class="adm absolute top-3 right-3 bg-green-600/30 text-green-300 text-xs px-3 py-1 rounded-full border border-green-500/40 backdrop-blur-sm">حالت مدیر فعال</span>
+</header>
+
+<!-- ===== NAV ===== -->
+<nav class="glass rounded-2xl p-2 sticky top-2 z-40 flex gap-2 overflow-x-auto justify-start md:justify-center shadow-xl">
+  <a href="#me" id="navMe" class="nv hidden" style="--c:252 211 77">👤 صفحه من</a>
+  <a href="#news" class="nv" style="--c:251 113 133">📢 اعلان‌ها<span id="newsBadge"></span></a>
+  <a href="#search" class="nv" style="--c:249 115 22">🔍 جستجو</a>
+  <a href="#stats" class="nv" style="--c:251 113 133">📊 آمار</a>
+  <a href="#tour" class="nv" style="--c:234 88 12">⚔️ تورنمنت</a>
+  <a href="#top" class="nv" style="--c:251 191 36">🏆 نفرات برتر</a>
+  <a href="#teams" class="nv" style="--c:245 158 11">🛡️ تیم‌ها</a>
+  <a href="#analysis" class="nv" style="--c:194 65 12">📈 تحلیل</a>
+  <a href="#edu" class="nv" style="--c:217 119 6">📚 آموزش</a>
+  <a href="#archive" class="nv" style="--c:148 163 184">🗃️ آرشیو</a>
+</nav>
+
+<!-- ===== SECTIONS ===== -->
+<section id="me" class="sec s-me"><h2 class="mb-5">👤 صفحه من</h2><div id="meBody"></div></section>
+<section id="news" class="sec s-news"><h2 class="mb-5">📢 اعلان‌ها و رویدادها</h2><div id="newsBody"></div></section>
+<section id="search" class="sec s-search text-center">
+  <h2 class="mb-4">🔍 جستجوی بازیکنان</h2>
+  <div class="max-w-md mx-auto mb-5"><input type="text" id="searchInput" oninput="filterPlayers()" placeholder="نام، آیدی بازی، بله، شماره یا کد..." class="inp text-center py-3" style="--c:249 115 22"></div>
+  <div id="searchResults" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-right"></div>
+</section>
+<section id="stats" class="sec s-stats"><h2 class="mb-5">📊 آمار اعضا</h2><div id="statsBody"></div></section>
+<section id="tour" class="sec s-tour">
+  <div class="flex flex-col md:flex-row justify-between items-center gap-3 mb-4">
+    <h2>⚔️ تورنمنت</h2>
+    <div class="adm flex-wrap items-center gap-2">
+      <select id="tournamentSize" class="inp !w-auto">
+        <option value="8">۸ نفره</option><option value="16">۱۶ نفره</option><option value="24">۲۴ نفره</option><option value="32">۳۲ نفره</option><option value="40">۴۰ نفره</option>
+      </select>
+      <button onclick="genBracket()" class="btn">🎲 قرعه‌کشی جدید</button>
+      <button onclick="resetBracket()" class="btn !bg-gray-700 !text-white">پاک کردن</button>
+    </div>
+  </div>
+  <div id="champ" class="mb-4"></div>
+  <p class="adm text-xs text-orange-200/80 mb-3">مدیر: نام هر کادر را مستقیم تایپ کنید و با ✓ برنده هر بازی را تعیین کنید تا به دور بعد برود.</p>
+  <div id="bracket" class="flex gap-6 overflow-x-auto pb-3"></div>
+</section>
+<section id="top" class="sec s-top"><h2 class="mb-5">🏆 نفرات برتر تیم</h2><div id="topPlayersList"></div></section>
+<section id="teams" class="sec s-teams"><h2 class="mb-5">🛡️ تیم‌ها</h2><div id="teamsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div></section>
+<section id="analysis" class="sec s-analysis">
+  <div class="flex flex-col md:flex-row justify-between items-center gap-3 mb-4">
+    <h2>📈 تحلیل هفتگی</h2>
+    <label class="text-sm text-gray-300 flex items-center gap-2">هفته: <select id="weekSelect" class="inp !w-auto" onchange="selW=+this.value;renderAnalysis()"></select></label>
+  </div>
+  <div class="flex gap-2 mb-5">
+    <button id="m-scores" class="nv on" style="--c:194 65 12" onclick="setMetric('scores')">نمره</button>
+    <button id="m-chats" class="nv" style="--c:165 180 252" onclick="setMetric('chats')">تعداد چت</button>
+  </div>
+  <div id="analysisBody"></div>
+</section>
+<section id="edu" class="sec s-edu"><h2 class="mb-5">📚 آموزش و تاکتیک‌ها</h2><div id="eduBody"></div></section>
+<section id="archive" class="sec s-archive">
+  <div class="flex flex-col md:flex-row justify-between items-center gap-3 mb-4">
+    <h2>🗃️ آرشیو اعضای رفته</h2>
+    <input id="archiveSearch" oninput="renderArchive()" placeholder="جستجو در آرشیو..." class="inp md:!w-64 text-center" style="--c:148 163 184">
+  </div>
+  <div id="archiveBody" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+</section>
+
+</div>
+
+<!-- ===== PROFILE MODAL ===== -->
+<div id="profileModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-[60]" onclick="if(event.target===this)closeProfile()">
+  <div class="glass rounded-3xl p-5 max-w-lg w-full relative max-h-[90vh] overflow-y-auto" id="profileBody"></div>
+</div>
+
+<!-- ===== ADMIN MODAL ===== -->
+<div id="adminModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-2 sm:p-4 z-50">
+  <div class="glass rounded-2xl w-full max-w-2xl max-h-[94vh] flex flex-col overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+      <h3 class="text-lg font-black text-orange-400 flex items-center gap-2"><img src="logo.png" class="w-6 h-6 rounded-full"> ⚙️ پنل مدیریت</h3>
+      <div class="flex items-center gap-2">
+        <button onclick="logoutAdmin()" class="adm text-xs px-3 py-1.5 ro

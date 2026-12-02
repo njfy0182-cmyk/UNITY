@@ -6,8 +6,8 @@
 <link rel="icon" type="image/png" href="Logo.png">
 <link rel="apple-touch-icon" href="Logo.png">
 <meta name="theme-color" content="#1a0a05">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="UNITY">
 <title>کلن UNITY | تورنمنت‌ها و جستجوی اعضا</title>
 <script src="https://cdn.tailwindcss.com"></script>
@@ -111,7 +111,8 @@ body>div.max-w-5xl{position:relative;z-index:1}
     <p id="gateMsg" class="text-xs text-rose-300 min-h-[1rem] relative z-10"></p>
     <div class="relative z-10 pt-2 border-t border-white/10">
         <button id="gateAdminLink" onclick="gateToggleAdmin()" class="text-[11px] text-gray-400 hover:text-orange-300 transition">ورود مدیر</button>
-        <div id="gateAdminBox" class="hidden space-y-2 mt-2">
+        <!-- کادر رمز مدیر با استایل مستقیم برای جلوگیری از خطای نمایش -->
+        <div id="gateAdminBox" class="space-y-2 mt-2" style="display: none;">
           <input id="gateAdminPass" type="password" class="inp text-center" placeholder="رمز مدیر" onkeydown="if(event.key==='Enter')gateAdminLogin()">
           <button onclick="gateAdminLogin()" class="w-full bg-white/10 hover:bg-white/20 text-white py-2 rounded-xl text-sm transition">ورود با رمز مدیر</button>
         </div>
@@ -212,8 +213,7 @@ body>div.max-w-5xl{position:relative;z-index:1}
   </div>
 </div>
 
-<!-- ================= کدهای جاوااسکریپت (داخل همین فایل) ================= -->
 <script>
 "use strict";
 var ADMIN_PASS = "UNITY ADMIN";              
-var AUTH_URL = "https://unity-worker.moha
+var AUTH_URL = "https://unity-
